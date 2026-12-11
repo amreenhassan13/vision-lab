@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vision Lab | Object detection</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <header><div><span class="eyebrow">COMPUTER VISION DEMO</span><h1>Vision Lab<span>.</span></h1>
+    <p>Explore object detection with YOLO, OpenCV, and FastAPI.</p></div><span class="badge">LOCAL DEMO</span></header>
+  <section class="controls" aria-label="Detection controls">
+    <label class="file-button">Choose image<input id="imageInput" type="file" accept="image/*"></label>
+    <button id="startCamera" class="primary">Start webcam</button>
+    <button id="stopCamera" disabled>Stop webcam</button>
+    <label class="confidence">Confidence <strong id="confidenceValue">25%</strong><input id="confidence" type="range" min="5" max="95" value="25"></label>
+  </section>
+  <div class="layout">
+    <section class="panel preview"><div class="panel-heading"><div><span class="eyebrow">LIVE VIEW</span><h2>Detection preview</h2></div><span id="status" role="status">Ready</span></div>
+      <div class="stage"><div id="placeholder"><div class="target">⌾</div><p>Choose an image or start your webcam</p><small>Results will appear here</small></div><img id="resultImage" alt="Image with detected objects" hidden></div>
+      <p class="hint">Webcam frames are processed by the server. Allow camera access when prompted.</p>
+    </section>
+    <aside class="panel results"><div class="panel-heading"><div><span class="eyebrow">MODEL OUTPUT</span><h2>Detections</h2></div><span id="count" class="count">0</span></div>
+      <div id="detectionList" class="empty">No objects detected yet.</div>
+    </aside>
+  </div>
+  <footer>Built with YOLO · OpenCV · FastAPI <a href="/docs">Explore the API ↗</a></footer>
+  <video id="video" playsinline muted hidden></video><canvas id="canvas" hidden></canvas>
+</main><script src="/static/app.js"></script>
+</body></html>

@@ -1,0 +1,1 @@
+"""Vision Lab application."""
