@@ -30,7 +30,7 @@ Video / camera stream   →  OpenCV   →  YOLO inference  →  Display / option
                                       └─ Optional object tracking
 ```
 
-The default model is a **pretrained** YOLO11n model. This project demonstrates inference and application integration; it does not include model training, fine-tuning, dataset annotation, or a database. Detection quality depends on the model's supported classes and the input conditions.
+The default model is a **pretrained** YOLO11n model. The web app demonstrates inference and application integration. A separate pedestrian fine-tuning experiment is included; it uses existing annotations and does not include a database. Detection quality depends on the model's supported classes and the input conditions.
 
 ## Getting started
 
@@ -101,6 +101,10 @@ python run_video.py --source path/to/video.mp4 --track
 ```
 
 Stream support depends on the camera, network, and OpenCV build. Tracking IDs are best-effort and can change when objects are obscured or leave the frame. Saved MP4 files do not preserve audio; they use the source's reported frame rate or a 20 FPS fallback.
+
+## Pedestrian fine-tuning experiment
+
+A separate YOLO11n checkpoint was fine-tuned on the Penn-Fudan pedestrian dataset. On 74 held-out Fudan images it reached **93.38% mAP@0.5**, below the pretrained baseline of **95.47%** on the same split. The checkpoint detects people only and is not the default model. See [the experiment report](training/RESULTS.md) for the complete comparison, limitations, and reproduction steps.
 
 ## API reference
 

@@ -12,3 +12,6 @@ runs/
 *.jpeg
 *.png
 !docs/*.png
+
+# Locally prepared research dataset
+data/
